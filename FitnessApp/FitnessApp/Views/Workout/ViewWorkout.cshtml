@@ -1,0 +1,31 @@
+﻿@model FitnessApp.Models.WorkoutInfo
+
+
+<h2>Workout: @Model.workoutname</h2>
+<br />
+
+@for(int i = 0; i < Model.workouts.Count; i++)
+{
+    <h3>Exercise @(i+1): @Model.workouts[i].exercise.exercisename</h3>
+    <p>Sets: @Model.workouts[i].workoutsets</p>
+    <p>Reps: @Model.workouts[i].workoutreps</p>
+    
+    @foreach (var results in Model.workouts[i].workoutresults)
+    {
+        <p>Athlete: @results.workoutassignment.athlete.firstname</p>
+        <p>Asked Weight: @results.askedweight</p>
+        if(results.actualweightdone == null)
+        {
+            <p>Weight Done: Not yet completed</p>
+        }
+        else
+        {
+            <p>Weight Done: @results.actualweightdone</p>
+        }
+        
+    }
+
+
+    <br />
+    
+}

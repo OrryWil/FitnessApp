@@ -8,6 +8,7 @@
             <th>Workout Name</th>
             <th>assigned to</th>
             <th>not completed yet</th>
+            <th>Workout Date</th>
             <th>View Workout</th>
         </tr>
     </thead>
@@ -20,7 +21,7 @@
                 <td>
                     @foreach (var workAssignment in WorkoutInfo.workoutassignments)
                     {
-                        @workAssignment.athlete.firstname @workAssignment.athlete.lastname
+                        <p>@workAssignment.athlete.firstname @workAssignment.athlete.lastname </p>
                     }
                 </td>
                 <td>
@@ -29,13 +30,14 @@
                         @if(!workAssignment.workoutresults.All(r => r.completed))
                         {
                             
-                            @workAssignment.athlete.firstname
-                            @workAssignment.athlete.lastname
+                            <p>@workAssignment.athlete.firstname 
+                            @workAssignment.athlete.lastname </p>
                             
                         }
                      }
                 </td>
-                <td></td>
+                <td>@WorkoutInfo.workoutdate</td>
+                <td><a class="nav-link text-dark" asp-area="" asp-controller="Workout" asp-route-workoutinfoid="@WorkoutInfo.workoutinfoid" asp-action="ViewWorkout">View Workout</a></td>
             </tr>
         }
     </tbody>

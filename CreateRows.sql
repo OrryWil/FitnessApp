@@ -40,6 +40,12 @@ VALUES(1,1,2,5,10);
 INSERT INTO workoutassignments(workoutinfoid, athleteid)
 VALUES(1,1);
 
---Workout results
+INSERT INTO workoutassignments(workoutinfoid, athleteid)
+VALUES(1,2);
+
+
 INSERT INTO workoutresults(workoutid, assignmentid, askedweight, actualweightdone, completed)
 VALUES(1,1,225,NULL, FALSE);
+
+INSERT INTO workoutresults(workoutid, assignmentid, askedweight, actualweightdone, completed)
+VALUES(1,2,235,NULL, FALSE);
